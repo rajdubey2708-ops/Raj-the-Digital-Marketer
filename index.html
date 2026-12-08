@@ -83,8 +83,7 @@ input:focus, textarea:focus { border-color: #ff0080; box-shadow: 0 0 0 3px rgba(
 <body>
 
 <div class="header">
-<img id="myPhoto" src="C:\Users\SW - 16\Downloads\WhatsApp Image 2026-12-07 at 20.38.55.jpeg" alt="My Photo">
-<input id="fileInput" type="file" accept="image/*" style="display:none";>
+<img id="myPhoto" src="C:\Users\SW - 16\Downloads\WhatsApp Image 2026-12-07 at 20.38.55.jpeg">
 
 <h1>Raj Dubey 
 </h1>
@@ -168,18 +167,6 @@ input:focus, textarea:focus { border-color: #ff0080; box-shadow: 0 0 0 3px rgba(
 <div class="footer">
 <b>© 2026 Raj Dubey</b><br>Digital Marketer | Delhi, India<br>Made with ❤️ by YOUR NAME
 </div>
-<script>
 
-const myPhoto = document.getElementById("myPhoto");
-const fileInput = document.getElementById("fileInput");
-myPhoto.onclick = function() {
-  fileInput.click();
-};
-fileInput.onchange = function() {
-  if (fileInput.files[0]) {
-  myPhoto.src = URL.createObjectURL(fileInput.files[0]);
-}
-};
-</script>
 </body>
 </html>
