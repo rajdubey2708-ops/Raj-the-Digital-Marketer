@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>YOUR NAME - Digital Marketer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { box-sizing: border-box; scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', Arial; margin: 0; background: #f8f9ff; color: #222; overflow-x: hidden; }
+
+/* HEADER */
+.header { background: linear-gradient(135deg, #ff0080, #7928ca, #0070f3, #00c853); background-size: 300% 300%; animation: bgMove 8s infinite alternate; color: white; text-align: center; padding: 70px 20px 60px; }
+@keyframes bgMove { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+.header img { width: 140px; height: 140px; border-radius: 50%; border: 5px solid white; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.4); animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.header h1 { font-size: 42px; margin: 15px 0 5px; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+.header p { font-size: 18px; opacity: 0.95; }
+.badge { display: inline-block; background: white; color: #ff0080; padding: 9px 20px; border-radius: 30px; font-weight: bold; margin-top: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.stats { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.stat { background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); padding: 12px 18px; border-radius: 15px; font-weight: bold; border: 1px solid rgba(255,255,255,0.4); }
+
+/* MENU */
+.menu { background: #111; padding: 15px; text-align: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.menu a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; font-size: 14px; transition: 0.3s; }
+.menu a:hover { color: #ffcc00; }
+
+/* SECTION */
+.section { background: white; margin: 25px 15px; padding: 30px 22px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: 0.4s; }
+.section:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(255,0,128,0.18); }
+h2 { font-size: 26px; border-left: 6px solid #ff0080; padding-left: 12px; color: #111; }
+
+/* SKILLS */
+.skill-box { margin: 15px 0; }
+.skill-box p { margin: 5px 0; font-weight: bold; }
+.bar { background: #eee; height: 12px; border-radius: 20px; overflow: hidden; }
+.fill { height: 100%; border-radius: 20px; background: linear-gradient(90deg, #ff0080, #7928ca, #0070f3); }
+.skill { background: linear-gradient(135deg, #111, #333); color: #ffcc00; display: inline-block; padding: 10px 18px; margin: 6px; border-radius: 30px; font-weight: bold; transition: 0.3s; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+.skill:hover { transform: scale(1.1) rotate(-2deg); background: #ffcc00; color: #111; }
+
+/* SERVICES */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.card { padding: 22px 15px; border-radius: 18px; color: white; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.15); transition: 0.4s; cursor: pointer; }
+.card:hover { transform: scale(1.05) translateY(-5px); }
+.c1 { background: linear-gradient(135deg, #ff512f, #dd2476); }
+.c2 { background: linear-gradient(135deg, #11998e, #38ef7d); }
+.c3 { background: linear-gradient(135deg, #fc4a1a, #f7b733); }
+.c4 { background: linear-gradient(135deg, #396afc, #2948ff); }
+.c5 { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+.c6 { background: linear-gradient(135deg, #eb3349, #f45c43); }
+.card h3 { margin: 10px 0 5px; font-size: 19px; }
+.card p { font-size: 14px; opacity: 0.9; }
+
+/* RESULTS */
+.project { display: flex; gap: 15px; align-items: center; border: 1px solid #eee; padding: 15px; margin: 15px 0; border-radius: 15px; background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.06); transition: 0.4s; }
+.project:hover { transform: translateX(8px); box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
+.project img { width: 90px; height: 90px; border-radius: 12px; object-fit: cover; }
+.project h3 { margin: 0 0 5px; }
+.project p { margin: 0; color: #555; font-size: 14px; }
+
+/* PRICING */
+.price-box { text-align: center; border: 2px solid #ffcc00; padding: 25px 15px; border-radius: 20px; margin: 15px 0; background: linear-gradient(180deg, #fffbe6, #fff); box-shadow: 0 8px 20px rgba(255,204,0,0.25); transition: 0.4s; }
+.price-box:hover { transform: scale(1.03); }
+.price-box h3 { font-size: 24px; margin: 0; }
+.price-box .price { font-size: 32px; font-weight: bold; color: #ff0080; margin: 10px 0; }
+
+/* REVIEW */
+.review { background: #f0f4ff; padding: 18px; border-radius: 15px; margin: 12px 0; border-left: 5px solid #0070f3; }
+
+/* BUTTONS */
+.btn { display: block; background: linear-gradient(90deg, #25D366, #128C7E); color: white; padding: 16px; margin: 15px 0; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 18px; text-align: center; box-shadow: 0 8px 20px rgba(37,211,102,0.4); transition: 0.3s; }
+.btn:hover { transform: scale(1.03); }
+.btn2 { background: linear-gradient(90deg, #ff0000, #ff6a00); box-shadow: 0 8px 20px rgba(255,0,0,0.3); }
+.btn3 { background: #111; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+input, textarea, select { width: 100%; padding: 14px; margin: 8px 0; border: 1px solid #ddd; border-radius: 12px; font-size: 15px; outline: none; transition: 0.3s; }
+input:focus, textarea:focus { border-color: #ff0080; box-shadow: 0 0 0 3px rgba(255,0,128,0.15); }
+
+.footer { background: #111; color: #aaa; text-align: center; padding: 30px 20px; }
+.footer b { color: #ffcc00; }
+
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .header h1 { font-size: 32px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+<img id="myPhoto" src="C:\Users\SW - 16\Downloads\WhatsApp Image 2026-12-07 at 20.38.55.jpeg" alt="My Photo">
+<input id="fileInput" type="file" accept="image/*" style="display:none";>
+
+<h1>Raj Dubey 
+</h1>
+<p>Digital Marketer | Meta Ads | Google Ads | YouTube Growth Expert</p>
+<p>Helping Businesses Get More Customers, Sales & Growth Online</p>
+<div class="badge">🔥 Available For New Projects</div>
+<div class="stats">
+<div class="stat">🚀 100+ Campaigns</div>
+<div class="stat">👥 50+ Happy Clients</div>
+<div class="stat">📈 10M+ Views Generated</div>
+</div>
+</div>
+
+<div class="menu">
+<a href="#about">About</a><a href="#services">Services</a><a href="#results">Results</a><a href="#price">Pricing</a><a href="#contact">Contact</a>
+</div>
+
+<div class="section" id="about">
+<h2>👋 About Me</h2>
+<p>Hello! I am <b>Raj Dubey</b>, a Digital Marketer from Delhi, India. I help local businesses, shops, YouTubers and brands grow online with smart ads and powerful marketing strategies.</p>
+<p>✅ No Fake Promises - Only Real Results<br>✅ Low Budget, High Return<br>✅ Daily Reporting & Full Transparency</p>
+</div>
+
+<div class="section">
+<h2>🎯 My Expertise</h2>
+<div class="skill-box"><p>Meta Ads (Facebook + Instagram) - 95%</p><div class="bar"><div class="fill" style="width:95%;"></div></div></div>
+<div class="skill-box"><p>Google Ads - 90%</p><div class="bar"><div class="fill" style="width:90%;"></div></div></div>
+<div class="skill-box"><p>YouTube Ads & Growth - 92%</p><div class="bar"><div class="fill" style="width:92%;"></div></div></div>
+<div class="skill-box"><p>Social Media Marketing - 88%</p><div class="bar"><div class="fill" style="width:88%;"></div></div></div>
+<br>
+<span class="skill">Meta Ads</span><span class="skill">Google Ads</span><span class="skill">YouTube Ads</span><span class="skill">SEO</span><span class="skill">Lead Generation</span><span class="skill">Branding</span>
+</div>
+
+<div class="section" id="services">
+<h2>💼 What I Can Do For You</h2>
+<div class="grid">
+<div class="card c1"><h3>📱 Meta Ads</h3><p>Facebook & Instagram Ads to get leads, sales & followers.</p></div>
+<div class="card c2"><h3>🔍 Google Ads</h3><p>Show your business on top when customers search.</p></div>
+<div class="card c3"><h3>▶️ YouTube Ads</h3><p>Get 1000s of real views & subscribers on your videos.</p></div>
+<div class="card c4"><h3>📈 Social Media Growth</h3><p>Grow Instagram, Facebook & YouTube with real audience.</p></div>
+<div class="card c5"><h3>🎯 Lead Generation</h3><p>Get daily calls & WhatsApp leads for your business.</p></div>
+<div class="card c6"><h3>🎨 Branding + Design</h3><p>Logo, Poster & Page setup to make your brand premium.</p></div>
+</div>
+</div>
+
+<div class="section" id="results">
+
+<div class="section">
+<h2>⭐ What Clients Say</h2>
+<div class="review"><b>Rahul Sharma - Cafe Owner</b><p>"Within 1 month, my cafe was full. Best investment I ever made!" ⭐⭐⭐⭐⭐</p></div>
+<div class="review"><b>Priya Singh - Boutique Owner</b><p>"Daily leads coming on WhatsApp. My sales doubled!" ⭐⭐⭐⭐⭐</p></div>
+<div class="review"><b>Amit Verma - YouTuber</b><p>"Views and subscribers both increased. Very professional work!" ⭐⭐⭐⭐⭐</p></div>
+</div>
+
+<div class="section">
+<h2>❓ Why Choose Me?</h2>
+<p>✅ I manage small budgets carefully<br>✅ You get screenshot proof of every ad<br>✅ I explain everything in simple language<br>✅ No hidden charges - 100% transparent<br>✅ Fast reply on WhatsApp - within 1 hour</p>
+</div>
+
+<div class="section" id="price">
+<h2>💰 My Packages</h2>
+<div class="price-box"><h3>Starter</h3><div class="price">₹999</div><p>1 Ad Campaign Setup<br>Meta / YouTube / Google<br>7 Days Support</p></div>
+<div class="price-box" style="border-color:#ff0080; background:linear-gradient(180deg,#ffe6f3,#fff);"><h3>⭐ Most Popular - Growth</h3><div class="price">₹2999</div><p>Full Month Ad Management<br>Daily Leads + Growth Report<br>Free Poster Design</p></div>
+<div class="price-box"><h3>Premium - Business Pro</h3><div class="price">₹4999</div><p>Meta + Google + YouTube<br>Full Digital Marketing<br>1 Month Full Support</p></div>
+<p style="text-align:center; color:#888; font-size:13px;">* Ad budget is separate, paid directly to Facebook / Google</p>
+</div>
+
+<div class="section" id="contact">
+<h2>📞 Let's Grow Your Business</h2>
+<p>Tell me about your business, I will suggest the best plan for you - FREE consultation.</p>
+<input type="text" placeholder="Your Name">
+<input type="text" placeholder="Your Business Name">
+<select><option>What do you need?</option><option>Meta Ads</option><option>Google Ads</option><option>YouTube Growth</option><option>Full Marketing</option></select>
+<textarea rows="3" placeholder="Tell me about your business..."></textarea>
+<a class="btn" href="https://wa.me/91XXXXXXXXXX">Chat On WhatsApp - FREE Consultation</a>
+<a class="btn btn2" href="https://youtube.com/@rajdubey616?si=3IGSWYzJJo6RZKeA">Watch My YouTube Channel</a>
+<a class="btn btn3" href="#">Call Me Now</a>
+<p style="text-align:center;">Email: yourname@gmail.com | Phone: 98XXX XXXXX<br>Delhi, India</p>
+</div>
+
+<div class="footer">
+<b>© 2026 Raj Dubey</b><br>Digital Marketer | Delhi, India<br>Made with ❤️ by YOUR NAME
+</div>
+<script>
+
+const myPhoto = document.getElementById("myPhoto");
+const fileInput = document.getElementById("fileInput");
+myPhoto.onclick = function() {
+  fileInput.click();
+};
+fileInput.onchange = function() {
+  if (fileInput.files[0]) {
+  myPhoto.src = URL.createObjectURL(fileInput.files[0]);
+}
+};
+</script>
+</body>
+</html>
